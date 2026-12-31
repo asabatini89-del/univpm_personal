@@ -206,17 +206,17 @@ h1 span+span{transition-delay:.35s}
   let schermate = FINE + 1;
   $('corsa').style.height = `${schermate * 100}svh`;
   const unita = () => $('corsa').offsetHeight / schermate;
-  /* Cammino guidato: l'ingresso dura circa 5 secondi, tra una porta e l'altra poco più di uno. Rotella o dito lo interrompono. */
+  /* Cammino guidato: l'ingresso dura circa 5 secondi, tra una porta e l'altra poco più di uno. Rotella, dito, tasti e barra di scorrimento lo interrompono. */
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let giro = 0;
   const ferma = () => { cancelAnimationFrame(giro); giro = 0; };
   const vai = fine => {
     ferma(); const da = scrollY / unita(), t0 = performance.now(), d = Math.abs(fine - da);
-    const durata = 1000 * (Math.max(0, PORTA - Math.min(da, fine)) * 2.3 + (d > .01 ? Math.min(2.4, .75 + Math.max(0, Math.max(da, fine) - PORTA) * .45) : 0));
+    const durata = 1000 * (Math.max(0, PORTA - Math.min(da, fine)) * 1.6 + (d > .01 ? Math.min(2.4, .75 + Math.max(0, Math.max(da, fine) - PORTA) * .45) : 0));
     const passo = ora => { const t = lim((ora - t0) / durata), k = -(Math.cos(Math.PI * t) - 1) / 2; scrollTo(0, (da + (fine - da) * k) * unita()); giro = t < 1 ? requestAnimationFrame(passo) : 0; };
     giro = requestAnimationFrame(passo);
   };
-  for (const e of ['wheel', 'touchstart']) addEventListener(e, ferma, { passive: true });
+  for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, ferma, { passive: true, capture: true });
   const vaiPorta = i => vai(PORTA + lim(i, 0, voci.length - 1) * PASSO);
   let qui = -1;
   const cambia = i => {
