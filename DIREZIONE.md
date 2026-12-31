@@ -1,11 +1,11 @@
 # Direzione
 
 - **Obiettivo:** aprire in un clic i servizi online dell'ateneo. Uso personale.
-- **Tono:** ordinato, universitario, vivace.
-- **Idea visiva:** uno scaffale; ogni servizio è un volume. Con la ricerca i volumi non pertinenti scendono dietro il ripiano.
-- **Riferimento:** https://motionsites.ai/?prompt=vasari-vhs-hero → struttura a scaffale con i dorsi come navigazione → resa con soli HTML e CSS, senza immagini.
-- **Colore:** parete grigio chiaro, pagina bianca, un colore di rilegatura per reparto (blu, rosso, ocra, verde).
-- **Caratteri:** Libre Caslon Condensed (titoli e dorsi), Instrument Sans (testi). Licenza SIL OFL, testi in `assets/fonts/`.
-- **Movimento:** sobrio. Ingresso dei volumi, sollevamento al passaggio, discesa con la ricerca.
-- **Struttura:** scaffale con ricerca, poi elenco descritto per reparto.
+- **Tono:** calmo, essenziale, cinematografico.
+- **Idea visiva:** la giornata comincia all'alba, da una falesia; tutti gli accessi stanno su una sola schermata.
+- **Colore:** blu notte, bianco, un solo accento color alba (freccia, cursore, focus).
+- **Caratteri:** Albert Sans, titolo leggero e grande. Licenza SIL OFL, testo in `assets/fonts/`.
+- **Immagine:** video "Cliff Sunrise" dalla raccolta gratuita https://motionsites.ai/backgrounds, scurito e reso ciclico. È un luogo generico, non il Conero: si può sostituire con una ripresa propria.
+- **Movimento:** video lento, ingresso dei contenuti, freccia al passaggio. Fermo se il dispositivo chiede meno animazioni.
+- **Da evitare:** un colore per categoria, riquadri uguali, oggetti decorativi.
 - **Prossimo passo:** scadenze periodiche e compilazioni annuali.
