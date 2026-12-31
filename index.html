@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Accessi UnivPM</title>
-<meta name="claude:search" content="Pagina di accesso rapido ai servizi online dell'Università Politecnica delle Marche: esami, elearning, Edunext, syllabus, registri, tirocini, ricerca, area riservata. Scorrendo si entra nella facoltà di Villarey ad Ancona e si trovano dodici porte ad arco in 3D, una per servizio; indice con ricerca. Link hub, launcher, segnalibri.">
+<meta name="claude:search" content="Pagina di accesso rapido ai servizi online dell'Università Politecnica delle Marche: esami, elearning, Edunext, syllabus, registri, tirocini, ricerca, area riservata. Scorrendo si entra nella facoltà di Villarey ad Ancona e si trovano dodici porte, gli archi veri della facciata, una per servizio; indice con ricerca. Link hub, launcher, segnalibri.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fafaf8">
@@ -32,10 +32,28 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 @media(hover:hover){.tasto:hover{background:var(--cotto)}}
 
 .palco{position:fixed;inset:var(--testa) 8px var(--piede);overflow:hidden;background:#4a4a35}
-.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .strato{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;pointer-events:none}
 .strato img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-#cortile{width:1024px;height:595px}#cortile .porta{left:384px;top:230px;width:260px;height:150px;-webkit-mask:radial-gradient(closest-side,#000 80%,#0000);mask:radial-gradient(closest-side,#000 80%,#0000)}
+#cortile{width:1024px;height:595px}#cortile .vicina{left:160px;top:200px;width:840px;height:210px;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 12%,#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 12%,#000 88%,#0000);mask-composite:intersect}
+/* Le porte: disegnate a quattro volte la foto, così restano nitide da vicino */
+#porte{width:4096px;height:2380px;pointer-events:none}
+.porta{position:absolute;pointer-events:auto;color:var(--nero)}
+.vano{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .45s;perspective:420px;background:#ffe9b8}
+.vano svg{position:absolute;inset:0;width:100%;height:100%}.vano .fondo{filter:blur(1.6px)}
+.vano::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 14px 5px #2a160ab0,inset 10px 0 16px #0005}
+.anta{position:absolute;bottom:0;width:50%;transition:transform .9s var(--ease);background:linear-gradient(#0003,#0000 30% 70%,#0004),linear-gradient(90deg,#0005,#0000 16% 84%,#0006),repeating-linear-gradient(90deg,#0000 0 4px,#1d090326 4px 5px),#69391f}
+.anta::before,.anta::after{content:"";position:absolute;inset:8% 20% 53%;background:#0000001c;box-shadow:inset 1.5px 1.5px 2px #0007,inset -1.5px -1.5px 2px #c98b5a3d}.anta::after{inset:55% 20% 7%}
+.anta.s{left:0;transform-origin:0 50%}.anta.d{right:0;transform-origin:100% 50%}
+.alone{position:absolute;inset:-22% -40% -30%;opacity:0;transition:opacity .6s;background:radial-gradient(closest-side,#ffdf9eb8,#ffdf9e00);mix-blend-mode:soft-light}
+.passaggio{position:absolute;left:-18%;right:-18%;top:100%;height:34%;opacity:0;transition:opacity .6s;background:linear-gradient(#ffe6aeb0,#ffe6ae00);clip-path:polygon(13% 0,87% 0,100% 100%,0 100%)}
+.aperta .vano,.aperta .alone,.aperta .passaggio{opacity:1}
+.aperta .anta.s{transform:rotateY(66deg)}.aperta .anta.d{transform:rotateY(-66deg)}
+.targa{position:absolute;left:50%;bottom:calc(100% + 12px);padding:.34em .55em .38em;background:var(--bianco);border-radius:.22em;font-size:var(--targa,26px);font-weight:600;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;transform:translate(-50%,40%);opacity:0;transition:opacity .4s,transform .6s var(--ease),background .3s,color .3s}
+.pronte .targa{opacity:1;transform:translate(-50%,0)}
+.aperta .targa{background:var(--cotto);color:#fff}.porta.aperta{z-index:2}
+.porta:focus-visible{outline-width:8px;outline-offset:8px}
+.palo{position:absolute;background:linear-gradient(90deg,#23282b,#454c4e 45%,#1f2427);opacity:0;transition:opacity .4s;z-index:3}.aperta+.palo{opacity:1}
+#bagliore{position:absolute;inset:0;background:#fff0cc;opacity:0;pointer-events:none}
 #alto{width:449px;height:445px}
 #alto::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 36% 28% at 50% 51%,#10140a99 0,#10140a75 62%,#10140a1f 100%)}
 .titolo{position:absolute;inset:0;display:grid;place-items:center;padding:24px;pointer-events:none}
@@ -95,11 +113,12 @@ h1 span+span{transition-delay:.35s}
   <div class="strumenti"><button class="tasto" id="apri" type="button" aria-expanded="false" aria-controls="indice"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>Tutte le porte</button></div></header>
 <main>
   <div class="palco" id="palco">
-    <canvas id="sala" aria-hidden="true"></canvas>
-    <div class="strato" id="cortile" style="visibility:hidden" aria-hidden="true"><img src="assets/media/cortile.jpg" alt=""><img class="porta" src="assets/media/cortile-porta.jpg" alt=""></div>
+    <div class="strato" id="cortile" style="visibility:hidden" aria-hidden="true"><img src="assets/media/cortile.jpg" alt=""><img class="vicina" src="assets/media/facciata.jpg" alt=""></div>
+    <div class="strato" id="porte" style="visibility:hidden"></div>
     <div class="strato" id="alto" style="visibility:hidden" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="assets/media/villarey-telefono.jpg"><img src="assets/media/villarey.jpg" alt=""></picture></div>
     <div class="titolo" id="titolo"><h1><span>Io posso solo indicarti la soglia, </span><span>ma sei tu quello che la deve attraversare.</span></h1></div>
     <button class="giu" id="giu" type="button" aria-label="Entra in facoltà"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3v14M4.5 11.5 10 17l5.5-5.5"/></svg></button>
+    <div id="bagliore"></div>
     <div class="scheda via" id="scheda">
       <p class="riga"><span id="gruppo"></span><span id="conto"></span></p>
       <h2 id="nome"></h2><p id="cosa"></p>
@@ -118,7 +137,6 @@ h1 span+span{transition-delay:.35s}
 </main>
 <footer><p>Foto aerea di Andrea Simonetti</p><p>Dev by a.sabatini - 2026</p></footer>
 
-<script src="assets/js/sala.js" defer></script>
 <script>
 {
   /* ── SERVIZI: per aggiungere o correggere un link si modifica solo questo blocco ──
@@ -182,33 +200,34 @@ h1 span+span{transition-delay:.35s}
   $('cerca').addEventListener('keydown', e => { if (e.key === 'Enter' && $('cerca').value.trim()) { e.preventDefault(); filtra()[0]?.a.click(); } });
 
   /* ── il percorso, in schermate di scorrimento ── */
-  const PORTA = 4.4, PASSO = .6, FINE = PORTA + (voci.length - 1) * PASSO + .3;
+  /* 0 dall'alto · 2.3 tutta la facciata · da 2.9 in poi una porta alla volta */
+  const FACCIATA = 2.3, PORTA = 2.9, PASSO = .35, FINE = PORTA + (voci.length - 1) * PASSO + .2;
   const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), tra = (x, a, b) => lim((x - a) / (b - a));
   let schermate = FINE + 1;
   $('corsa').style.height = `${schermate * 100}svh`;
   const unita = () => $('corsa').offsetHeight / schermate;
-  /* Cammino guidato: l'ingresso dura circa 7 secondi, tra una porta e l'altra poco più di uno. Rotella o dito lo interrompono. */
+  /* Cammino guidato: l'ingresso dura circa 5 secondi, tra una porta e l'altra poco più di uno. Rotella o dito lo interrompono. */
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let giro = 0;
   const ferma = () => { cancelAnimationFrame(giro); giro = 0; };
   const vai = fine => {
     ferma(); const da = scrollY / unita(), t0 = performance.now(), d = Math.abs(fine - da);
-    const durata = 1000 * (Math.max(0, PORTA - Math.min(da, fine)) * 1.55 + (d > .01 ? Math.min(2.4, .75 + Math.max(0, Math.max(da, fine) - PORTA) * .45) : 0));
+    const durata = 1000 * (Math.max(0, PORTA - Math.min(da, fine)) * 2.3 + (d > .01 ? Math.min(2.4, .75 + Math.max(0, Math.max(da, fine) - PORTA) * .45) : 0));
     const passo = ora => { const t = lim((ora - t0) / durata), k = -(Math.cos(Math.PI * t) - 1) / 2; scrollTo(0, (da + (fine - da) * k) * unita()); giro = t < 1 ? requestAnimationFrame(passo) : 0; };
     giro = requestAnimationFrame(passo);
   };
   for (const e of ['wheel', 'touchstart']) addEventListener(e, ferma, { passive: true });
   const vaiPorta = i => vai(PORTA + lim(i, 0, voci.length - 1) * PASSO);
-  let qui = -1, sala = null;
+  let qui = -1;
   const cambia = i => {
-    qui = i; $('scheda').classList.toggle('via', i < 0);
+    qui = i; porte.forEach((p, n) => p.classList.toggle('aperta', n === i)); $('scheda').classList.toggle('via', i < 0);
     [...$('salti').children].forEach((b, g) => voci[i]?.gi === g ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     if (i < 0) return;
     const { s, g } = voci[i];
     $('gruppo').textContent = g.nome; $('conto').textContent = `${i + 1} / ${voci.length}`; $('nome').textContent = s.nome; $('cosa').textContent = s.cosa;
     $('entra').href = s.url; $('prima').disabled = !i; $('dopo').disabled = i === voci.length - 1;
   };
-  $('giu').onclick = () => vaiPorta(0); $('prima').onclick = () => vaiPorta(qui - 1); $('dopo').onclick = () => vaiPorta(qui + 1);
+  $('giu').onclick = () => vai(FACCIATA); $('prima').onclick = () => vaiPorta(qui - 1); $('dopo').onclick = () => vaiPorta(qui + 1);
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && aperto()) return indice(false);
     if (e.target.matches('input') || aperto() || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -218,43 +237,82 @@ h1 span+span{transition-delay:.35s}
     else if (e.key === 'Enter' && qui >= 0 && document.activeElement === document.body) voci[qui].a.click();
   });
 
-  /* Le foto sono strati: x e y sono il punto della foto che deve stare al centro */
-  const piazza = (el, w, h, x, y, scala, m, giri = 0) => {
-    const W = $('palco').clientWidth, H = $('palco').clientHeight, sx = W / 2 - x * scala, sy = H / 2 - y * scala;
-    const a = (W - w * scala) / 2, b = (H - h * scala) / 2, X = lim(a + (sx - a) * m, W - w * scala, 0), Y = lim(b + (sy - b) * m, H - h * scala, 0);
-    el.style.transform = `${giri ? `translate(${W / 2}px,${H / 2}px) rotate(${giri}deg) translate(${-W / 2}px,${-H / 2}px) ` : ''}translate(${X}px,${Y}px) scale(${scala})`;
+  /* ── le porte: gli archi della facciata, misurati sulla foto (1024 × 595): sinistra, destra, cima, base ──
+     Se i servizi diventano più di dodici, gli altri restano nell'elenco "Tutte le porte". */
+  const ARCHI = [[198.5, 227.5, 303.5, 340], [258, 288.5, 303, 340], [318.5, 349, 303, 340], [378.5, 409, 303, 339.8], [439.5, 470, 302.5, 339.7], [502.5, 526.5, 306, 339.6], [559.5, 590, 302.3, 338.6], [619.8, 649, 302, 338.5], [677, 707, 302, 338], [735, 765.5, 301.8, 338], [794.5, 824, 301.8, 338.4], [870.5, 893, 299, 339.4]];
+  const AULA = `<svg viewBox="0 0 122 148" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#ffe9bd"/><stop offset=".55" stop-color="#f1c987"/><stop offset="1" stop-color="#9a6636"/></linearGradient><linearGradient id="gv" x2="1" y2="1"><stop stop-color="#ffefcb"/><stop offset="1" stop-color="#e2b36c"/></linearGradient></defs><g class="fondo"><path fill="url(#gl)" d="M0 0h122v148H0z"/><path fill="#5d3d25" d="M31 70h60v25H31z"/><path fill="#2f4a40" d="M33 72h56v21H33z"/><path fill="#7d4d2b" d="M24 106h74v7H24zM14 119h94v9H14zM2 134h118v14H2z"/><path fill="#d9a566" d="M22 104h78v3H22zM12 116h98v4H12zM0 131h122v4H0z"/></g><path fill="#4c2917" d="M0 0h122v62H0z"/><path fill="url(#gv)" d="M8 57A53 50 0 0 1 58 9v48zM64 9a53 50 0 0 1 50 48H64z"/><path stroke="#4c2917" stroke-width="3.5" d="M61 58 25 18M61 58 97 18"/></svg>`;
+  const porte = voci.slice(0, ARCHI.length).map(({ s }, i) => {
+    const [x0, x1, y0, y1] = ARCHI[i], w = (x1 - x0) * 4, h = (y1 - y0) * 4;
+    const p = crea('a', { class: 'porta', href: s.url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${s.nome}: ${s.cosa}`, style: `left:${x0 * 4}px;top:${y0 * 4}px;width:${w}px;height:${h}px` });
+    p.innerHTML = `<span class="alone"></span><span class="passaggio"></span><span class="vano" style="border-radius:${w / 2}px ${w / 2}px 0 0">${AULA}<span class="anta s" style="height:58%"></span><span class="anta d" style="height:58%"></span></span><span class="targa"></span>`;
+    p.lastChild.textContent = s.nome; p.lastChild.style.transitionDelay = `${i * 55}ms, ${i * 55}ms, 0s, 0s`;
+    const apri = si => () => p.classList.toggle('aperta', si || i === qui);
+    p.addEventListener('pointerenter', e => e.pointerType === 'mouse' && apri(true)()); p.addEventListener('pointerleave', apri(false));
+    p.addEventListener('focus', apri(true)); p.addEventListener('blur', apri(false));
+    p.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || quieto) return; e.preventDefault(); attraversa(i); });
+    $('porte').append(p);
+    if (i === 3) $('porte').append(crea('span', { class: 'palo', style: `left:${403.6 * 4}px;top:${y0 * 4 - 8}px;width:18px;height:${h + 8}px` })); // il lampione che passa davanti alla quarta porta
+    return p;
+  });
+  const centro = i => (ARCHI[i][0] + ARCHI[i][1]) / 2;
+  $('entra').addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || quieto || !porte[qui]) return; e.preventDefault(); attraversa(qui); });
+
+  /* attraversare la soglia: la camera entra nella porta, poi il servizio si apre in una nuova scheda */
+  let tuffo = null;
+  const attraversa = i => {
+    if (tuffo) return;
+    ferma(); porte[i].classList.add('aperta'); tuffo = { i, da: performance.now(), via: false };
+  };
+
+  /* ── camera sulle foto: punto della foto al centro, scala ── */
+  const dolce = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+  const piazza = (el, w, h, x, y, scala, giri = 0, fitto = 1) => {
+    const W = $('palco').clientWidth, H = $('palco').clientHeight;
+    const X = lim(W / 2 - x * scala, W - w * scala, 0), Y = lim(H / 2 - y * scala, H - h * scala, 0);
+    el.style.transform = `${giri ? `translate(${W / 2}px,${H / 2}px) rotate(${giri}deg) translate(${-W / 2}px,${-H / 2}px) ` : ''}translate(${X}px,${Y}px) scale(${scala / fitto})`;
   };
   const vela = (el, o) => { el.style.opacity = o; el.style.visibility = o <= .001 ? 'hidden' : 'visible'; };
-  let s = scrollY / unita(), tempo = 0, nato = 0;
+  let s = scrollY / unita(), tempo = 0, nato = 0, mx = 0, sx = 0;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mx = e.clientX / innerWidth - .5; }, { passive: true });
+
   const quadro = ora => {
     const dt = Math.min(.05, (ora - tempo) / 1000); tempo = ora;
     const meta = scrollY / unita(); s += (meta - s) * (1 - Math.exp(-dt * 7)); if (Math.abs(meta - s) < .0004) s = meta;
-    if (!sala) s = Math.min(s, 1.95);
     if (!nato) nato = quieto ? ora - 1e5 : ora;
     const t = (ora - nato) / 1000, sale = 1 - Math.pow(1 - lim(t / 3.4), 3); // apertura: dalla fontana ci si alza in volo
     if (t > 1.5 || s > .05) document.body.classList.add('arrivato');
     const respiro = quieto ? 0 : (1 - Math.cos(Math.max(0, t - 3.4) * .35)) * .025;
     const W = $('palco').clientWidth, H = $('palco').clientHeight;
+
     /* 1 · dall'alto si scende sulla fontana */
-    piazza($('alto'), 449, 445, 224, 229, Math.max(W / 449, H * 1.35 / 445) * Math.pow(3.4, tra(s, 0, 1.05)) * (1 + (1 - sale) * 1.7 + respiro), 1, (1 - sale) * -24);
-    vela($('alto'), 1 - tra(s, .72, 1.05)); vela($('titolo'), 1 - tra(s, .08, .5)); $('giu').style.opacity = (1 - tra(s, 0, .3)) * tra(t, 2.4, 3.2); $('giu').style.pointerEvents = s > .3 ? 'none' : '';
-    /* 2 · nel cortile si cammina verso la porta */
-    const base = Math.max(W / 1024, H / 595), k = Math.pow(4.6, tra(s, .75, 2.35)) * 1.02;
-    if (s > .6) piazza($('cortile'), 1024, 595, 514, 322, base * k, tra(k, 1, 2.6));
-    vela($('cortile'), s < .6 ? 0 : 1 - tra(s, 2, 2.3));
-    /* 3 · la porta si apre e si entra nella sala */
-    sala?.disegna({ visibile: s > 1.9, distanza: H / (base * k) / 11.67 / 2 / Math.tan(sala.fov() * Math.PI / 360), e: tra(s, 2.3, 3.25), v: tra(s, 3.25, PORTA), u: (s - PORTA) / PASSO }, dt);
+    piazza($('alto'), 449, 445, 224, 229, Math.max(W / 449, H * 1.35 / 445) * Math.pow(3.4, tra(s, 0, 1.05)) * (1 + (1 - sale) * 1.7 + respiro), (1 - sale) * -24);
+    vela($('alto'), 1 - tra(s, .72, 1)); vela($('titolo'), 1 - tra(s, .08, .5)); $('giu').style.opacity = (1 - tra(s, 0, .3)) * tra(t, 2.4, 3.2); $('giu').style.pointerEvents = s > .3 ? 'none' : '';
+
+    /* 2 · si cammina verso la facciata · 3 · si passa da una porta all'altra */
+    const largo = W / 730 >= 1.6, alza = dolce(tra(s, .8, 1.55)), vicino = dolce(tra(s, 1.25, FACCIATA - .05)), porta = dolce(tra(s, FACCIATA + .15, PORTA));
+    const inizio = Math.max(W / 1024, H / 595) * 1.01, tutta = largo ? Math.max(inizio * 1.1, W / 730) : Math.max(2.25, inizio * 1.3), una = tutta * (largo ? 1.32 : 1.12);
+    const u = lim((s - PORTA) / PASSO, 0, porte.length - 1), n = Math.floor(u), qua = mix(centro(n), centro(Math.min(n + 1, porte.length - 1)), dolce(u - n));
+    let scala = inizio * Math.pow(tutta / inizio, vicino) * Math.pow(una / tutta, porta);
+    let x = mix(mix(512, largo ? 546 : 514, vicino), qua - (largo ? 28 : 0), porta), y = mix(mix(297, largo ? 303 : 322, vicino), largo ? 318 : 340, porta);
+    /* si atterra guardando il selciato, poi si alza lo sguardo sulla facciata */
+    scala *= Math.pow(1.75, 1 - alza); y += (1 - alza) * 215;
+    if (!quieto) { sx += (mx - sx) * Math.min(1, dt * 3); x += sx * 8 * vicino; y += Math.sin(vicino * 22) * .9 * Math.sin(vicino * Math.PI); }
+
+    if (tuffo) {
+      const k = lim((ora - tuffo.da) / 850), e = k * k * (3 - 2 * k), [, , a, b] = ARCHI[tuffo.i];
+      scala *= Math.pow(7, e * e); x = mix(x, centro(tuffo.i), Math.min(1, e * 1.6)); y = mix(y, mix(a, b, .62), Math.min(1, e * 1.6)); $('bagliore').style.opacity = tra(k, .6, 1);
+      if (k >= 1 && !tuffo.via) { tuffo.via = true; const f = open(voci[tuffo.i].s.url, '_blank'); if (f) f.opener = null; else location.href = voci[tuffo.i].s.url; }
+      if (ora - tuffo.da > 1500) { porte[tuffo.i].classList.toggle('aperta', tuffo.i === qui); tuffo = null; $('bagliore').style.opacity = 0; }
+    }
+    const visibile = s < .6 ? 0 : 1;
+    vela($('cortile'), visibile); vela($('porte'), visibile);
+    if (visibile) { piazza($('cortile'), 1024, 595, x, y, scala); piazza($('porte'), 1024, 595, x, y, scala, 0, 4); $('porte').style.setProperty('--targa', `${(W < 1300 ? 12 : W > 1700 ? 15 : 13) * 4 / (largo ? tutta : tutta * .85)}px`); }
+    $('porte').classList.toggle('pronte', s > FACCIATA - .35); $('porte').inert = s < FACCIATA - .5;
+    const ora_qui = s > PORTA - .22 ? Math.round(u) : -1;
+    if (ora_qui !== qui && !tuffo) cambia(ora_qui);
     requestAnimationFrame(quadro);
   };
-
-  /* Senza 3D si percorre comunque il cortile e, in fondo al vialetto, compare l'elenco delle porte */
-  let visto = false;
-  const senza3D = e => { console.warn('Sala 3D non disponibile', e); schermate = 3; $('corsa').style.height = '300svh'; $('salti').onclick = () => indice(true); $('giu').onclick = () => vai(1.95); addEventListener('scroll', () => { if (!visto && scrollY / unita() > 1.8) { visto = true; indice(true); } }, { passive: true }); };
-  const prepara = () => {
-    if (!window.Sala) return senza3D('file mancante');
-    Sala.avvia({ canvas: $('sala'), gruppi: GRUPPI, alCambio: cambia, apri: i => voci[i].a.click(), quieto }).then(x => { sala = x; document.body.dataset.pronta = '1'; }).catch(senza3D);
-  };
-  const foto = $('alto').querySelector('img'), via = () => { requestAnimationFrame(quadro); document.readyState === 'complete' ? setTimeout(prepara, 60) : addEventListener('load', () => setTimeout(prepara, 60)); };
+  const foto = $('alto').querySelector('img'), via = () => requestAnimationFrame(quadro);
   foto.decode().then(via, via);
 }
 </script>
