@@ -6,6 +6,7 @@
 - **Colore:** bianco e nero, mattone giallo e cotto dalle foto; cotto come unico accento.
 - **Caratteri:** Newsreader per titoli e insegne, Instrument Sans per i testi (SIL OFL).
 - **Movimento:** ricco. Volo d'apertura, discesa nel cortile, insegne che compaiono, porta che si apre, camera che attraversa la soglia. Con le animazioni ridotte resta solo il movimento legato allo scorrimento.
+- **Nome e pulsante Entra:** fumetto da videogioco sopra la porta, che la segue. Mai in un angolo: non lo vede nessuno.
 - **Scartato:** sala rotonda in 3D con porte ricostruite; le porte devono essere quelle vere della foto.
 - **Scorciatoia:** l'elenco con la ricerca è sempre a un clic.
 - **Prossimo passo:** scadenze periodiche e compilazioni annuali.

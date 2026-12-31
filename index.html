@@ -62,12 +62,25 @@ h1 span{display:inline-block}h1{margin:0;color:#fff;text-align:center;text-wrap:
 .giu{position:absolute;left:50%;bottom:28px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:background .3s,color .3s,opacity .4s}
 @media(hover:hover){.giu:hover{background:var(--cotto);color:#fff}}
 
-.scheda{position:absolute;left:24px;bottom:24px;width:320px;padding:20px;background:var(--bianco);border-radius:4px;transition:opacity .35s,transform .5s var(--ease)}
-.scheda.via{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .35s,transform .5s,visibility 0s .35s}
-.scheda p{margin:0;color:var(--grigio)}.scheda .riga{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
-.scheda h2{font:400 40px/1.05 Newsreader,Georgia,serif;letter-spacing:-.025em;margin:14px 0 4px}
-.scheda .azioni{display:flex;gap:8px;margin-top:20px}.scheda .tasto{flex:1;justify-content:space-between;height:44px}
+/* Fumetto da videogioco: sta sopra la porta e la segue */
+.scheda{position:absolute;left:0;top:0;z-index:2;width:272px;will-change:transform}
+.scheda.via{visibility:hidden;pointer-events:none}
+.scheda.occhiata{pointer-events:none;width:232px}.scheda.occhiata .azioni{display:none}
+.fumetto{position:relative;padding:14px 16px 16px;background:var(--bianco);border:2.5px solid var(--nero);border-radius:6px;box-shadow:0 5px 0 var(--nero);transform-origin:var(--punta,50%) calc(100% + var(--lungo,30px))}
+.fumetto:hover,.fumetto:focus-within{animation-play-state:paused!important}
+.fumetto::before,.fumetto::after{content:"";position:absolute;left:var(--punta,50%);transform:translateX(-50%);border:solid #0000;border-bottom:0}
+.fumetto::before{top:calc(100% + 2px);border-width:var(--lungo,30px) 13px 0;border-top-color:var(--nero)}
+.fumetto::after{top:calc(100% - 1px);border-width:calc(var(--lungo,30px) - 6px) 9.5px 0;border-top-color:var(--bianco)}
+.fumetto.salta{animation:salta .5s cubic-bezier(.2,1.6,.4,1) backwards,galleggia 1.5s .5s ease-in-out infinite}
+@keyframes salta{from{opacity:0;transform:scale(.35)}}
+@keyframes galleggia{50%{transform:translateY(-6px)}}
+.scheda p{margin:0;color:var(--grigio)}.scheda .riga{display:flex;justify-content:space-between;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.scheda #gruppo{color:var(--cotto)}
+.scheda h2{font:400 32px/1.05 Newsreader,Georgia,serif;letter-spacing:-.025em;margin:6px 0 3px}
+.scheda .azioni{display:flex;gap:8px;margin-top:14px}.scheda .tasto{flex:1;justify-content:space-between;height:44px;padding:0 12px 0 14px}
+.scheda kbd{font:600 12px/1 "Instrument Sans",system-ui,sans-serif;padding:5px 7px;border-radius:3px;background:#fff;color:var(--nero);box-shadow:0 2px 0 #fff8}
 .passo{width:44px;height:44px;border:1px solid var(--filo);border-radius:4px;display:grid;place-items:center;transition:border-color .3s}.passo:hover{border-color:var(--nero)}.passo:disabled{opacity:.35;cursor:default}
+.porta.parla .targa{opacity:0!important;transition:none!important}
+@media(hover:none){.scheda kbd{display:none}.scheda .tasto{justify-content:center}}
 
 .indice{position:fixed;z-index:4;inset:auto 24px calc(var(--piede) + 16px);background:var(--bianco);border-radius:4px;padding:20px 0;max-height:calc(100svh - 110px);overflow:auto;transition:opacity .3s,transform .5s var(--ease)}
 .indice.via{opacity:0;transform:translateY(24px);visibility:hidden;transition:opacity .25s,transform .4s,visibility 0s .25s}
@@ -94,10 +107,9 @@ h1 span+span{transition-delay:.35s}
 .giu{opacity:0}.giu svg{animation:invito 1.8s ease-in-out infinite}
 @keyframes invito{50%{transform:translateY(5px)}}
 .arrivato h1 span{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.giu svg{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.giu svg,.fumetto.salta{animation:none}}
 @media(max-width:900px){
   .barra{padding:0 16px}.barra nav{display:none}.palco{inset-inline:0}
-  .scheda{left:12px;right:12px;bottom:12px;width:auto;padding:16px}.scheda h2{font-size:32px;margin-top:8px}.scheda .azioni{margin-top:14px}
   .indice{inset:auto 0 0;border-radius:8px 8px 0 0;max-height:calc(100svh - 72px);padding-bottom:28px}
   .gruppi{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.gruppo:nth-child(odd){border:0}
   footer{padding:0 16px}
@@ -119,13 +131,13 @@ h1 span+span{transition-delay:.35s}
     <div class="titolo" id="titolo"><h1><span>Io posso solo indicarti la soglia, </span><span>ma sei tu quello che la deve attraversare.</span></h1></div>
     <button class="giu" id="giu" type="button" aria-label="Entra in facoltà"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3v14M4.5 11.5 10 17l5.5-5.5"/></svg></button>
     <div id="bagliore"></div>
-    <div class="scheda via" id="scheda">
+    <div class="scheda via" id="scheda"><div class="fumetto" id="fumetto">
       <p class="riga"><span id="gruppo"></span><span id="conto"></span></p>
       <h2 id="nome"></h2><p id="cosa"></p>
-      <div class="azioni"><a class="tasto" id="entra" href="#" target="_blank" rel="noopener noreferrer">Entra<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 14.5 14 4M5.5 4H14v8.5"/></svg></a>
+      <div class="azioni"><a class="tasto" id="entra" href="#" target="_blank" rel="noopener noreferrer">Entra<kbd aria-hidden="true">Invio</kbd></a>
         <button class="passo" id="prima" type="button" aria-label="Porta precedente"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button>
         <button class="passo" id="dopo" type="button" aria-label="Porta successiva"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
-    </div>
+    </div></div>
   </div>
   <div class="corsa" id="corsa"></div>
   <div class="velo via" id="velo"></div>
@@ -218,23 +230,30 @@ h1 span+span{transition-delay:.35s}
   };
   for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, ferma, { passive: true, capture: true });
   const vaiPorta = i => vai(PORTA + lim(i, 0, voci.length - 1) * PASSO);
-  let qui = -1;
-  const cambia = i => {
-    qui = i; porte.forEach((p, n) => p.classList.toggle('aperta', n === i)); $('scheda').classList.toggle('via', i < 0);
-    [...$('salti').children].forEach((b, g) => voci[i]?.gi === g ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  let tuffo = null;
+  let qui = -1, sotto = -1, parla = -1; // porta raggiunta scorrendo, porta sotto il mouse, porta che ha il fumetto
+  const fumetto = () => {
+    const i = tuffo ? -1 : qui >= 0 ? qui : sotto; $('scheda').classList.toggle('occhiata', qui < 0);
+    if (i === parla) return;
+    porte[parla]?.classList.remove('parla'); porte[i]?.classList.add('parla'); parla = i; $('scheda').classList.toggle('via', i < 0);
     if (i < 0) return;
     const { s, g } = voci[i];
     $('gruppo').textContent = g.nome; $('conto').textContent = `${i + 1} / ${voci.length}`; $('nome').textContent = s.nome; $('cosa').textContent = s.cosa;
-    $('entra').href = s.url; $('prima').disabled = !i; $('dopo').disabled = i === voci.length - 1;
+    $('entra').href = s.url; $('prima').disabled = !i; $('dopo').disabled = i === porte.length - 1;
+    $('fumetto').classList.remove('salta'); void $('fumetto').offsetWidth; $('fumetto').classList.add('salta');
   };
-  $('giu').onclick = () => vai(FACCIATA); $('prima').onclick = () => vaiPorta(qui - 1); $('dopo').onclick = () => vaiPorta(qui + 1);
+  const cambia = i => {
+    qui = i; porte.forEach((p, n) => p.classList.toggle('aperta', n === i));
+    [...$('salti').children].forEach((b, g) => voci[i]?.gi === g ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  };
+  $('giu').onclick = () => vai(FACCIATA); $('prima').onclick = e => { vaiPorta(qui - 1); if (e.detail) e.currentTarget.blur(); }; $('dopo').onclick = e => { vaiPorta(qui + 1); if (e.detail) e.currentTarget.blur(); };
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && aperto()) return indice(false);
     if (e.target.matches('input') || aperto() || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); indice(true); }
     else if (e.key === 'ArrowRight') vaiPorta(qui + 1);
     else if (e.key === 'ArrowLeft' && qui >= 0) vaiPorta(qui - 1);
-    else if (e.key === 'Enter' && qui >= 0 && document.activeElement === document.body) voci[qui].a.click();
+    else if (e.key === 'Enter' && qui >= 0 && document.activeElement === document.body) quieto ? voci[qui].a.click() : attraversa(qui);
   });
 
   /* ── le porte: gli archi della facciata, misurati sulla foto (1024 × 595): sinistra, destra, cima, base ──
@@ -246,7 +265,7 @@ h1 span+span{transition-delay:.35s}
     const p = crea('a', { class: 'porta', href: s.url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${s.nome}: ${s.cosa}`, style: `left:${x0 * 4}px;top:${y0 * 4}px;width:${w}px;height:${h}px` });
     p.innerHTML = `<span class="alone"></span><span class="passaggio"></span><span class="vano" style="border-radius:${w / 2}px ${w / 2}px 0 0">${AULA}<span class="anta s" style="height:58%"></span><span class="anta d" style="height:58%"></span></span><span class="targa"></span>`;
     p.lastChild.textContent = s.nome; p.lastChild.style.transitionDelay = `${i * 55}ms, ${i * 55}ms, 0s, 0s`;
-    const apri = si => () => p.classList.toggle('aperta', si || i === qui);
+    const apri = si => () => { p.classList.toggle('aperta', si || i === qui); sotto = si ? i : sotto === i ? -1 : sotto; };
     p.addEventListener('pointerenter', e => e.pointerType === 'mouse' && apri(true)()); p.addEventListener('pointerleave', apri(false));
     p.addEventListener('focus', apri(true)); p.addEventListener('blur', apri(false));
     p.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || quieto) return; e.preventDefault(); attraversa(i); });
@@ -258,7 +277,6 @@ h1 span+span{transition-delay:.35s}
   $('entra').addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || quieto || !porte[qui]) return; e.preventDefault(); attraversa(qui); });
 
   /* attraversare la soglia: la camera entra nella porta, poi il servizio si apre in una nuova scheda */
-  let tuffo = null;
   const attraversa = i => {
     if (tuffo) return;
     ferma(); porte[i].classList.add('aperta'); tuffo = { i, da: performance.now(), via: false };
@@ -270,10 +288,20 @@ h1 span+span{transition-delay:.35s}
     const W = $('palco').clientWidth, H = $('palco').clientHeight;
     const X = lim(W / 2 - x * scala, W - w * scala, 0), Y = lim(H / 2 - y * scala, H - h * scala, 0);
     el.style.transform = `${giri ? `translate(${W / 2}px,${H / 2}px) rotate(${giri}deg) translate(${-W / 2}px,${-H / 2}px) ` : ''}translate(${X}px,${Y}px) scale(${scala / fitto})`;
+    return [X, Y];
   };
   const vela = (el, o) => { el.style.opacity = o; el.style.visibility = o <= .001 ? 'hidden' : 'visible'; };
   let s = scrollY / unita(), tempo = 0, nato = 0, mx = 0, sx = 0;
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mx = e.clientX / innerWidth - .5; }, { passive: true });
+
+  /* il fumetto resta dentro lo schermo; la punta indica sempre la porta */
+  const segue = (X, Y, scala, W) => {
+    if (parla < 0) return;
+    const l = $('scheda').offsetWidth, a = $('scheda').offsetHeight, px = X + centro(parla) * scala, sin = lim(px - l / 2, 10, W - l - 10);
+    const cima = Y + ARCHI[parla][2] * scala, su = Math.max(10, Math.min(cima, Y + 302 * scala) - a - 52); // sopra le insegne vicine
+    $('scheda').style.transform = `translate(${sin}px,${su}px)`; $('fumetto').style.setProperty('--lungo', `${lim(cima - su - a - 14, 14, 60)}px`);
+    $('fumetto').style.setProperty('--punta', `${lim(px - sin, 24, l - 24)}px`);
+  };
 
   const quadro = ora => {
     const dt = Math.min(.05, (ora - tempo) / 1000); tempo = ora;
@@ -293,7 +321,7 @@ h1 span+span{transition-delay:.35s}
     const inizio = Math.max(W / 1024, H / 595) * 1.01, tutta = largo ? Math.max(inizio * 1.1, W / 730) : Math.max(2.25, inizio * 1.3), una = tutta * (largo ? 1.32 : 1.12);
     const u = lim((s - PORTA) / PASSO, 0, porte.length - 1), n = Math.floor(u), qua = mix(centro(n), centro(Math.min(n + 1, porte.length - 1)), dolce(u - n));
     let scala = inizio * Math.pow(tutta / inizio, vicino) * Math.pow(una / tutta, porta);
-    let x = mix(mix(512, largo ? 546 : 514, vicino), qua - (largo ? 28 : 0), porta), y = mix(mix(297, largo ? 303 : 322, vicino), largo ? 318 : 340, porta);
+    let x = mix(mix(512, largo ? 546 : 514, vicino), qua, porta), y = mix(mix(297, largo ? 303 : 322, vicino), largo ? 300 : 316, porta);
     /* si atterra guardando il selciato, poi si alza lo sguardo sulla facciata */
     scala *= Math.pow(1.75, 1 - alza); y += (1 - alza) * 215;
     if (!quieto) { sx += (mx - sx) * Math.min(1, dt * 3); x += sx * 8 * vicino; y += Math.sin(vicino * 22) * .9 * Math.sin(vicino * Math.PI); }
@@ -306,10 +334,12 @@ h1 span+span{transition-delay:.35s}
     }
     const visibile = s < .6 ? 0 : 1;
     vela($('cortile'), visibile); vela($('porte'), visibile);
-    if (visibile) { piazza($('cortile'), 1024, 595, x, y, scala); piazza($('porte'), 1024, 595, x, y, scala, 0, 4); $('porte').style.setProperty('--targa', `${(W < 1300 ? 12 : W > 1700 ? 15 : 13) * 4 / (largo ? tutta : tutta * .85)}px`); }
+    if (visibile) { piazza($('cortile'), 1024, 595, x, y, scala); const [X, Y] = piazza($('porte'), 1024, 595, x, y, scala, 0, 4); segue(X, Y, scala, W); $('porte').style.setProperty('--targa', `${(W < 1300 ? 12 : W > 1700 ? 15 : 13) * 4 / (largo ? tutta : tutta * .85)}px`); }
     $('porte').classList.toggle('pronte', s > FACCIATA - .35); $('porte').inert = s < FACCIATA - .5;
     const ora_qui = s > PORTA - .22 ? Math.round(u) : -1;
     if (ora_qui !== qui && !tuffo) cambia(ora_qui);
+    if (s < FACCIATA - .35) sotto = -1;
+    fumetto();
     requestAnimationFrame(quadro);
   };
   const foto = $('alto').querySelector('img'), via = () => requestAnimationFrame(quadro);
