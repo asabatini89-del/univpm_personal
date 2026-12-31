@@ -1,9 +1,23 @@
 # Accessi UnivPM
 
-Pagina statica di accesso rapido ai servizi online UnivPM. Si apre `index.html` nel browser, senza installazioni.
+Pagina di accesso rapido ai servizi online dell'ateneo. Si apre sul complesso di Villarey visto dall'alto; scorrendo (o con la freccia) si attraversa il cortile, si entra e si trovano dodici porte, una per servizio. "Tutte le porte" o il tasto `/` aprono l'elenco con la ricerca.
 
-- **Modificare i link:** blocco `GRUPPI` nello script di `index.html`. Elenco e ricerca si aggiornano da soli.
-- **Tastiera:** `/` va alla ricerca, `Invio` apre il primo risultato, `Esc` azzera.
-- **Scelte grafiche:** `DIREZIONE.md`.
-- **Internet** (`192.168.70.254`) è un indirizzo locale: si apre solo dalla rete di ateneo.
-- **Sfondo:** file in `assets/media/` (video e immagine fissa, per computer e telefono).
+**Aggiungere o correggere un servizio:** in `index.html`, blocco `GRUPPI`. Porte, menu ed elenco si aggiornano da soli.
+
+**Struttura**
+
+- `index.html`: testi, stile, scorrimento, ricerca
+- `src/galleria.js`: la sala 3D (sorgente leggibile)
+- `assets/js/sala.js`: la stessa sala, compilata insieme a three.js
+- `assets/fonts/`: Newsreader e Instrument Sans, licenza SIL OFL
+- `assets/media/`: foto
+
+**Ricompilare la sala** (solo se si modifica `src/galleria.js`):
+
+```bash
+npm install --no-save three esbuild && npx esbuild src/galleria.js --bundle --minify --format=iife --global-name=Sala --outfile=assets/js/sala.js
+```
+
+**Tasti:** `/` cerca, frecce destra e sinistra cambiano porta, `Invio` apre, `Esc` chiude l'elenco.
+
+**Foto:** vista aerea di Andrea Simonetti; autore della foto del cortile da indicare. Entrambe ingrandite rispetto all'originale.

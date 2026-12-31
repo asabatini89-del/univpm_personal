@@ -1,11 +1,10 @@
 # Direzione
 
-- **Obiettivo:** aprire in un clic i servizi online dell'ateneo. Uso personale.
-- **Tono:** calmo, essenziale, cinematografico.
-- **Idea visiva:** la giornata comincia all'alba, da una falesia; tutti gli accessi stanno su una sola schermata.
-- **Colore:** blu notte, bianco, un solo accento color alba (freccia, cursore, focus).
-- **Caratteri:** Albert Sans, titolo leggero e grande. Licenza SIL OFL, testo in `assets/fonts/`.
-- **Immagine:** video "Cliff Sunrise" dalla raccolta gratuita https://motionsites.ai/backgrounds, scurito e reso ciclico. È un luogo generico, non il Conero: si può sostituire con una ripresa propria.
-- **Movimento:** video lento, ingresso dei contenuti, freccia al passaggio. Fermo se il dispositivo chiede meno animazioni.
-- **Da evitare:** un colore per categoria, riquadri uguali, oggetti decorativi.
+- **Obiettivo:** aprire in pochi secondi i servizi online dell'ateneo.
+- **Idea visiva:** la soglia. Si entra nella facoltà di Villarey e ogni servizio è la porta di un'aula.
+- **Riferimenti:** HappyRobot (foto incorniciata nel bianco, titolo sottile con grazie) per l'apertura; "Round Gallery Walk" di MotionSites per la camminata lungo la parete curva, riscritta da zero.
+- **Colore:** bianco e nero, mattone giallo e cotto dalle foto; cotto come unico accento.
+- **Caratteri:** Newsreader per titoli e insegne, Instrument Sans per i testi (SIL OFL).
+- **Movimento:** ricco. Volo d'apertura, discesa nel cortile, porta che si apre, porte che si socchiudono. Con le animazioni ridotte resta solo il movimento legato allo scorrimento.
+- **Scorciatoia:** l'elenco con la ricerca è sempre a un clic.
 - **Prossimo passo:** scadenze periodiche e compilazioni annuali.
