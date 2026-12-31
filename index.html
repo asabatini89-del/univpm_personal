@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Accessi UnivPM</title>
-<meta name="claude:search" content="Pagina di accesso rapido ai servizi online dell'Università Politecnica delle Marche: esami, elearning, Edunext, syllabus, registri, tirocini, ricerca, area riservata. Scorrendo si entra nella facoltà di Villarey ad Ancona e si trovano dodici porte, gli archi veri della facciata, una per servizio; indice con ricerca. Link hub, launcher, segnalibri.">
+<meta name="claude:search" content="Pagina di accesso rapido ai servizi online dell'Università Politecnica delle Marche: esami, elearning, Edunext, syllabus, registri, tirocini, ricerca, area riservata. Scorrendo si entra nella facoltà di Villarey ad Ancona e si trovano tredici porte, gli archi veri della facciata, una per servizio; indice con ricerca. Link hub, launcher, segnalibri.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fafaf8">
@@ -160,7 +160,9 @@ h1 span+span{transition-delay:.35s}
       { nome: 'Edunext', cosa: 'Portale Edunext', url: 'https://learn25.edunext.eu/login/index.php', chiavi: 'moodle learn25 elearning corsi' },
       { nome: 'Syllabus', cosa: 'Programmi dei corsi', url: 'https://univpm.gda.cineca.it/syllabus/compilazione', chiavi: 'insegnamento gda compilazione' },
       { nome: 'Registri', cosa: 'Compilazione dei registri', url: 'https://univpm.u-web.cineca.it/appts/login?redirect=%2F', chiavi: 'uweb u-web ore lezioni registro' },
-      { nome: 'Tirocini', cosa: 'Progetti formativi', url: 'https://univpm.tsp.esse3.cineca.it/auth/azi/progetti-formativi/list', chiavi: 'stage aziende tirocinio' } ] },
+      { nome: 'Tirocini', cosa: 'Progetti formativi', url: 'https://univpm.tsp.esse3.cineca.it/auth/azi/progetti-formativi/list', chiavi: 'stage aziende tirocinio' },
+      /* questo indirizzo contiene l'anno accademico: va aggiornato ogni anno */
+      { nome: 'Aule', cosa: 'Lezioni e aule 2026-2027', url: 'https://aule.univpm.it/lezioni/Riservato/Economia/2026-2027/808/Docenti/SabatiniAndrea_011183.html', chiavi: 'orario calendario aula' } ] },
     { nome: 'Esami e lauree', servizi: [
       { nome: 'Esse3', cosa: 'Esami, tesi, sedute di laurea', url: 'https://univpm.esse3.cineca.it/Home.do', chiavi: 'appelli verbali voti' },
       { nome: 'Esami Economia', cosa: 'Inserimento degli esami', url: 'https://esami.econ.univpm.it/', chiavi: 'appelli facoltà' } ] },
@@ -264,8 +266,8 @@ h1 span+span{transition-delay:.35s}
   });
 
   /* ── le porte: gli archi della facciata, misurati sulla foto (1024 × 595): sinistra, destra, cima, base ──
-     Se i servizi diventano più di dodici, gli altri restano nell'elenco "Tutte le porte". */
-  const ARCHI = [[198.5, 227.5, 303.5, 340], [258, 288.5, 303, 340], [318.5, 349, 303, 340], [378.5, 409, 303, 339.8], [439.5, 470, 302.5, 339.7], [502.5, 526.5, 306, 339.6], [559.5, 590, 302.3, 338.6], [619.8, 649, 302, 338.5], [677, 707, 302, 338], [735, 765.5, 301.8, 338], [794.5, 824, 301.8, 338.4], [870.5, 893, 299, 339.4]];
+     Se i servizi diventano più di tredici, gli altri restano nell'elenco "Tutte le porte". */
+  const ARCHI = [[198.5, 227.5, 303.5, 340], [258, 288.5, 303, 340], [318.5, 349, 303, 340], [378.5, 409, 303, 339.8], [439.5, 470, 302.5, 339.7], [502.5, 526.5, 306, 339.6], [559.5, 590, 302.3, 338.6], [619.8, 649, 302, 338.5], [677, 707, 302, 338], [735, 765.5, 301.8, 338], [794.5, 824, 301.8, 338.4], [870.5, 893, 299, 339.4], [917.5, 944, 291, 340.5]];
   const AULA = `<svg viewBox="0 0 122 148" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#ffe9bd"/><stop offset=".55" stop-color="#f1c987"/><stop offset="1" stop-color="#9a6636"/></linearGradient><linearGradient id="gv" x2="1" y2="1"><stop stop-color="#ffefcb"/><stop offset="1" stop-color="#e2b36c"/></linearGradient></defs><g class="fondo"><path fill="url(#gl)" d="M0 0h122v148H0z"/><path fill="#5d3d25" d="M31 70h60v25H31z"/><path fill="#2f4a40" d="M33 72h56v21H33z"/><path fill="#7d4d2b" d="M24 106h74v7H24zM14 119h94v9H14zM2 134h118v14H2z"/><path fill="#d9a566" d="M22 104h78v3H22zM12 116h98v4H12zM0 131h122v4H0z"/></g><path fill="#4c2917" d="M0 0h122v62H0z"/><path fill="url(#gv)" d="M8 57A53 50 0 0 1 58 9v48zM64 9a53 50 0 0 1 50 48H64z"/><path stroke="#4c2917" stroke-width="3.5" d="M61 58 25 18M61 58 97 18"/></svg>`;
   const porte = voci.slice(0, ARCHI.length).map(({ s }, i) => {
     const [x0, x1, y0, y1] = ARCHI[i], w = (x1 - x0) * 4, h = (y1 - y0) * 4;
@@ -338,11 +340,11 @@ h1 span+span{transition-delay:.35s}
     vela($('alto'), 1 - tra(s, .72, 1)); vela($('titolo'), 1 - tra(s, .08, .5)); $('giu').style.opacity = (1 - tra(s, 0, .3)) * tra(t, 2.4, 3.2); $('giu').style.pointerEvents = s > .3 ? 'none' : '';
 
     /* 2 · si cammina verso la facciata · 3 · si passa da una porta all'altra */
-    const largo = W / 730 >= 1.6, alza = dolce(tra(s, .8, 1.55)), vicino = dolce(tra(s, 1.25, FACCIATA - .05)), porta = dolce(tra(s, FACCIATA + .15, PORTA));
-    const inizio = Math.max(W / 1024, H / 595) * 1.01, tutta = largo ? Math.max(inizio * 1.1, W / 730) : Math.max(2.25, inizio * 1.3), una = tutta * (largo ? 1.32 : 1.12);
+    const largo = W / 772 >= 1.6, alza = dolce(tra(s, .8, 1.55)), vicino = dolce(tra(s, 1.25, FACCIATA - .05)), porta = dolce(tra(s, FACCIATA + .15, PORTA));
+    const inizio = Math.max(W / 1024, H / 595) * 1.01, tutta = largo ? Math.max(inizio * 1.1, W / 772) : Math.max(2.25, inizio * 1.3), una = tutta * (largo ? 1.32 : 1.12);
     const u = lim((s - PORTA) / PASSO, 0, porte.length - 1), n = Math.floor(u), qua = mix(centro(n), centro(Math.min(n + 1, porte.length - 1)), dolce(u - n));
     let scala = inizio * Math.pow(tutta / inizio, vicino) * Math.pow(una / tutta, porta);
-    let x = mix(mix(512, largo ? 546 : 514, vicino), qua, porta), y = mix(mix(297, largo ? 303 : 322, vicino), largo ? 300 : 316, porta);
+    let x = mix(mix(512, largo ? 568 : 514, vicino), qua, porta), y = mix(mix(297, largo ? 303 : 322, vicino), largo ? 300 : 316, porta);
     /* si atterra guardando il selciato, poi si alza lo sguardo sulla facciata */
     scala *= Math.pow(1.75, 1 - alza); y += (1 - alza) * 215;
     if (!quieto) { sx += (mx - sx) * Math.min(1, dt * 3); x += sx * 8 * vicino; y += Math.sin(vicino * 22) * .9 * Math.sin(vicino * Math.PI); }

@@ -1,7 +1,7 @@
 # Direzione
 
 - **Obiettivo:** aprire in pochi secondi i servizi online dell'ateneo.
-- **Idea visiva:** la soglia. Si arriva nel cortile di Villarey e i dodici archi veri della facciata sono le porte dei servizi.
+- **Idea visiva:** la soglia. Si arriva nel cortile di Villarey e i tredici archi veri della facciata sono le porte dei servizi.
 - **Riferimenti:** HappyRobot (foto incorniciata nel bianco, titolo sottile con grazie) per l'apertura; "Round Gallery Walk" di MotionSites per il passaggio da una porta all'altra.
 - **Colore:** bianco e nero, mattone giallo e cotto dalle foto; cotto come unico accento.
 - **Caratteri:** Newsreader per titoli e insegne, Instrument Sans per i testi (SIL OFL).
